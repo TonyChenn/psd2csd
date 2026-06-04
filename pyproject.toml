@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psd2csd"
+version = "0.1.0"
+description = "Convert PSD layers into Cocos Studio CSD files."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "psd-tools>=1.10.0",
+]
+
+[project.scripts]
+psd2csd = "psd2csd.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

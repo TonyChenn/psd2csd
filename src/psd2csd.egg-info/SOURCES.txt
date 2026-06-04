@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+src/psd2csd/__init__.py
+src/psd2csd/cli.py
+src/psd2csd/csd_emitter.py
+src/psd2csd/csd_template.py
+src/psd2csd/model.py
+src/psd2csd/naming.py
+src/psd2csd/psd_parser.py
+src/psd2csd.egg-info/PKG-INFO
+src/psd2csd.egg-info/SOURCES.txt
+src/psd2csd.egg-info/dependency_links.txt
+src/psd2csd.egg-info/entry_points.txt
+src/psd2csd.egg-info/requires.txt
+src/psd2csd.egg-info/top_level.txt
+tests/test_naming.py
+tests/test_parser_and_emitter.py
