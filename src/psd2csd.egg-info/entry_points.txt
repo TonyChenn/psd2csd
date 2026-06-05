@@ -1,2 +1,0 @@
-[console_scripts]
-psd2csd = psd2csd.cli:main

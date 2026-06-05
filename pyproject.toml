@@ -9,7 +9,15 @@ description = "Convert PSD layers into Cocos Studio CSD files."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-  "psd-tools>=1.10.0",
+  "psd-tools>=1.10.9",
+]
+
+[project.optional-dependencies]
+dll = [
+  "cffi>=1.17",
+]
+exe = [
+  "pyinstaller>=6.0",
 ]
 
 [project.scripts]

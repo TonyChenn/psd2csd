@@ -1,3 +1,8 @@
 output
+outputs
 __pycache__
 work
+build
+dist
+Release
+.venv311-x86

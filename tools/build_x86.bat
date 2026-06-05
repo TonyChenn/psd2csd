@@ -1,0 +1,1 @@
+py -3.14-32 .\tools\build_exe.py --arch x86

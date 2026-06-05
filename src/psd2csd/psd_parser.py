@@ -1,5 +1,4 @@
 from __future__ import annotations
-
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -87,10 +86,10 @@ def collect_named_nodes(
     parent_frame: Rect,
     context: ExportContext,
 ) -> list[SceneNode]:
-    if not is_layer_visible(layer):
+    parsed = parse_layer_name(get_layer_name(layer))
+    if not is_layer_visible(layer) and parsed is None:
         return []
 
-    parsed = parse_layer_name(get_layer_name(layer))
     if parsed is None:
         descendants: list[SceneNode] = []
         for child in iter_layer_children(layer):

@@ -33,7 +33,7 @@ class FakeLayer:
 
 
 class ParserAndEmitterTests(unittest.TestCase):
-    def test_build_scene_filters_unmatched_and_hidden_layers(self) -> None:
+    def test_build_scene_filters_unmatched_layers_and_keeps_hidden_named_layers(self) -> None:
         exported = []
 
         def exporter(layer, asset_name):
@@ -53,12 +53,38 @@ class ParserAndEmitterTests(unittest.TestCase):
             exporter=exporter,
         )
 
-        self.assertEqual([node.name for node in result.root.children], ["logo", "title"])
-        self.assertEqual(exported, ["image_logo"])
+        self.assertEqual([node.name for node in result.root.children], ["logo", "title", "hidden"])
+        self.assertEqual(exported, ["image_logo", "button_hidden"])
         self.assertEqual(result.root.children[1].text, "Hello")
         self.assertEqual(result.root.children[1].text_line_count, 1)
         self.assertEqual(result.root.children[1].font_size, 24)
         self.assertEqual(result.root.children[1].text_color.r, 0)
+
+    def test_build_scene_ignores_hidden_unnamed_groups(self) -> None:
+        exported = []
+
+        def exporter(layer, asset_name):
+            exported.append(asset_name)
+            return f"res/ui/{asset_name}.png"
+
+        layers = [
+            FakeLayer(
+                "wrapper",
+                (0, 0, 300, 300),
+                visible=False,
+                children=[FakeLayer("_@image_logo", (10, 20, 110, 70))],
+                renderable=False,
+            )
+        ]
+        result = build_scene_from_layers(
+            layers=layers,
+            canvas_size=(400, 300),
+            root_name="Login",
+            exporter=exporter,
+        )
+
+        self.assertEqual(result.root.children, [])
+        self.assertEqual(exported, [])
 
     def test_build_scene_discovers_named_layers_inside_ignored_group(self) -> None:
         exported = []
