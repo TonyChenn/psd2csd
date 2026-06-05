@@ -2,6 +2,9 @@
 
 规则驱动的 PSD 到 Cocos Studio CSD 转换器。
 
+# 支持cocos studio版本
+- v2.3.3.0
+
 ## 命名规则
 
 - 只有命名符合 `_@type_name` 的图层或组会参与导出。
